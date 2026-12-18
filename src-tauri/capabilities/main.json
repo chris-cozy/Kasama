@@ -1,0 +1,17 @@
+{
+  "identifier": "main",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-snapshot",
+    "allow-window-state",
+    "allow-update-prefs",
+    "allow-send-message",
+    "allow-authenticate",
+    "allow-library",
+    "allow-room-control"
+  ]
+}

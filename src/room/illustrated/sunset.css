@@ -1,0 +1,152 @@
+.sunset-scene,.sun-room,.sunset-scene>svg,.sun-light,.sun-decor {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.sunset-icon {display:block;overflow:hidden}
+.sun-decor>svg {position:absolute;inset:0;width:100%;height:100%}
+.pocket .pc-person .arc-avatar .sunset-icon {position:static;width:100%;height:100%;border-radius:4px;filter:none;animation:none}
+.pocket .arc-art .sun-novel {left:51%;top:63%;width:26%;height:26%}
+.pocket .arc-art[data-pose=Resting] .arc-person {left:46%;top:47%;width:21%;height:29%}
+.pocket .arc-art[data-pose=Resting] .arc-cat {left:14%;top:82%;width:23%;height:24%}
+.pocket .arc-art[data-pose=Resting] .arc-sunset {left:11%;top:14%}
+.pocket .arc-art .desk-pose,.pocket .arc-art .bedside {animation:pose-in .44s ease-out}
+@keyframes pose-in {from {opacity:.64} to {opacity:1}}
+.bed-light {animation:lantern 3.8s ease-in-out infinite alternate}
+@keyframes lantern {0%,100% {opacity:.25} 44%,57% {opacity:.98} 49% {opacity:.78}}
+.arcade.pocket[data-quiet=true] .arc-art {top:0;transform:none}
+.pocket[data-quiet=true] .arc-spot.arc-cat span {visibility:hidden}
+.pocket .arc-field:has(.sunset-scene) {overflow-y:clip}
+.pocket .arc-field {
+  background:#542938 var(--sunset) right center / cover no-repeat;
+}
+.arcade.pocket .arc-art {
+  top:0;transform:none;aspect-ratio:1586/992;
+  width:max(100%,159.88dvh);
+  --reach:0px;--scene-size:159.88dvh;
+}
+.pocket .arc-art .arc-cat {left:17%;top:50%;width:15%;height:13%}
+.pocket .arc-art .arc-cat span {top:-14%;right:5%}
+.pocket .arc-art .arc-person {left:50%;top:30%;width:18%;height:34%}
+.pocket .arc-art .arc-sunset {left:16%;top:29%}
+.pocket .arc-art .arc-book {left:7%;top:82%;width:14%;height:21%}
+
+.pocket .arc-art .arc-mind {left:64%;top:26%}
+.pocket .arc-spot:not(:hover,:focus-visible)>svg {visibility:hidden;animation:none}
+
+.sun-light {
+  background:radial-gradient(ellipse 24% 32% at 15% 28%,#fff1965c,transparent);
+  animation:sun-fade 7s ease-in-out infinite alternate;
+}
+.sun-steam {opacity:.1;animation:sun-rise 5.2s ease-out infinite}
+@keyframes sun-rise {
+  0% {opacity:0;transform:translateY(0)}
+  36% {opacity:.24}
+  to {opacity:0;transform:translate(-6px,-54px)}
+}
+@keyframes sun-fade {from {opacity:.05} to {opacity:.7}}
+
+@media (min-width:701px) and (min-aspect-ratio:11/10) {
+  .pocket:not([data-dock],[data-quiet=true]) .arc-art {
+    --reach:8vw;
+  }
+  .pocket:has(#pocket-chat[data-wide=true]):not([data-quiet=true]) .arc-art {--reach:28vw}
+  .pocket[data-dock] .arc-art .arc-mind {left:57%;top:17%}
+  .pocket .arc-art {translate:calc(-1 * var(--reach)) 0;transition:translate .34s ease}
+  .pocket .arc-art .sun-decor {width:calc(100% + var(--reach));transition:width .34s ease}
+  .pocket .arc-art .arc-cat {left:calc(17% + var(--reach) * .17)}
+  .pocket .arc-art .arc-book {left:calc(7% + var(--reach) * .07)}
+  .pocket .arc-art .arc-sunset {left:calc(16% + var(--reach) * .16)}
+
+  .pocket .arc-art .sun-novel {width:calc(var(--scene-size) * .26)}
+  .pocket .arc-art .bedside {width:calc(100% + var(--reach));transition:width .34s ease}
+  .pocket .arc-art[data-pose=Resting] .arc-cat {left:calc(14% + var(--reach)*.14)}
+  .pocket .arc-art[data-pose=Resting] .arc-person {left:calc(46% + var(--reach)*.46)}
+  .pocket .arc-art[data-pose=Resting] .arc-sunset {left:calc(11% + var(--reach)*.11)}
+  .pocket .arc-art[data-pose=Resting] .arc-cat span {top:8%;right:15%}
+  .pocket .arc-art .arc-mind {left:calc(50% + var(--scene-size) * .14)}
+  .pocket .arc-art .arc-mind[hidden] {display:none}
+  .pocket .arc-art .arc-person {width:calc(var(--scene-size) * .18)}
+  .pocket:has([data-wide=true]):not([data-quiet=true]) .arc-art .arc-mind {left:48%;top:13%}
+  .pocket .arc-field {background:#47232f}
+  .pocket .arc-art .arc-mind {transition:left .3s ease,top .3s ease}
+
+}
+@media (min-width:1200px) and (min-aspect-ratio:11/10) {
+  .arcade.pocket:has(.sunset-scene) {--pc-width:clamp(410px,32.5vw,620px)}
+}
+@media (min-aspect-ratio:1.6/1) and (min-width:701px) {
+  .arcade.pocket .arc-art {height:100%;aspect-ratio:auto}
+}
+@media (min-width:701px) and (min-aspect-ratio:11/10) and (max-aspect-ratio:1.55/1) {
+  .pocket:not([data-dock],[data-quiet=true]) .arc-art .arc-mind {left:60%;top:21%}
+}
+@media (min-width:701px) and (min-aspect-ratio:11/10) and (max-width:1120px) {
+  .pocket:not([data-dock],[data-quiet=true]) .arc-art {--reach:14vw}
+  .pocket:not([data-dock],[data-quiet=true]) .arc-art .arc-mind {left:57%;top:18%}
+  .pocket[data-dock] .arc-art .arc-mind {left:49%;top:17%}
+  .pocket:not([data-dock],[data-quiet=true]) .arc-art .arc-think {width:43px;height:36px}
+}
+@media (max-width:700px), (max-aspect-ratio:11/10) {
+  .pocket .arc-field {background-position:center}
+  .pocket .arc-field:has([data-pose=Resting]) {background:#45243a}
+  .pocket[data-quiet=false] .arc-field:has([data-pose=Resting]) {background:linear-gradient(#45243a,#704051)}
+  .pocket:not([data-quiet=true]) .arc-art[data-pose=Resting] .sunset-scene {mask-image:linear-gradient(black 81%,transparent)}
+  .pocket:not([data-quiet=true]) .arc-art[data-pose=Resting] .arc-cat span {display:none}
+  .pocket:not([data-quiet=true]) .arc-art:is([data-pose=Reading],[data-pose=Playing]) {
+    --mobile-room:clamp(250px,43dvh,530px);
+    width:max(100%,calc(var(--mobile-room) * 1.5988));height:var(--mobile-room);
+    top:8dvh;
+  }
+  .pocket:not([data-quiet=true]) .arc-art[data-pose=Resting] .arc-mind {left:61%;top:34%}
+
+  .pocket:not([data-quiet=true]) .arc-art[data-pose=Reading] .sun-novel {width:calc(var(--mobile-room)*.405)}
+  .pocket:has(.arc-art:is([data-pose=Reading],[data-pose=Playing],[data-pose=Resting])) .pc-pair:not(:has([data-wide=true],.pc-side)) {height:51dvh}
+  .pocket:not([data-quiet=true]) .arc-art[data-pose=Playing] .arc-person {width:23%}
+  .pocket:not([data-quiet=true]) .arc-art:is([data-pose=Playing],[data-pose=Reading]) .arc-mind {left:63%;top:28%}
+  .arcade.pocket:not([data-quiet=true]) .arc-art {
+    top:10dvh;width:max(100%,92dvh);transform:none;
+  }
+  .pocket:not([data-quiet=true]) .sunset-scene {
+    mask-image:linear-gradient(transparent,black 6%,black 90%,transparent);
+  }
+  .pocket:not([data-quiet=true]) .arc-art .arc-mind {top:24%;left:min(62%,calc(50% + 50vw - 102px))}
+  .pocket:not([data-quiet=true]) .arc-art .arc-think {width:43px;height:36px}
+  .pocket:not([data-quiet=true]) .arc-art .arc-cat span {top:-17%}
+  .pocket:not([data-quiet=true]) .arc-art .arc-person {height:23%;top:34%}
+  .pocket:not([data-quiet=true]) .arc-art[data-pose=Resting] .arc-person {top:48%;height:31%}
+  .arcade.pocket:not([data-quiet=true]) .arc-art[data-pose=Resting] {
+    top:0;height:56dvh;width:max(100%,89.54dvh);
+  }
+}
+/* Keep the entire gesture between the windows, or inside a portrait viewport.
+   Scale around the edge of the desk so both elbows keep their contact. */
+.sun-figure {transform-origin:793px 866px;transition:transform .34s ease}
+@media (min-width:701px) and (min-aspect-ratio:11/10) {
+  .pocket[data-dock][data-quiet=false] .arc-art[data-pose=Playing],
+  .pocket[data-dock][data-quiet=false] .arc-art[data-pose=Reading] {--fit:.78;--move:0}
+  .pocket[data-dock][data-quiet=false] .arc-art[data-pose=Playing] {--move:.047}
+}
+@media (min-width:701px) and (min-aspect-ratio:11/10) and (max-aspect-ratio:1.55/1) {
+  .pocket[data-dock][data-quiet=false] .arc-art[data-pose=Playing] {--fit:.69;--move:.045}
+}
+@media (max-aspect-ratio:4/5) {
+  .pocket[data-quiet=true] .arc-art[data-pose=Playing] {--fit:.71;--move:.042}
+  .pocket[data-quiet=true] .arc-art[data-pose=Reading] {--fit:.83;--move:-.01}
+  .pocket[data-quiet=true] .arc-art[data-pose=Resting] .bedside {width:104%}
+  .pocket[data-quiet=true] .arc-art[data-pose=Resting] .arc-person {left:48%}
+  .pocket[data-quiet=true]:has(.arc-art[data-pose=Playing]) .arc-pan {top:27%}
+}
+@media (min-width:701px) and (min-aspect-ratio:11/10), (max-aspect-ratio:4/5) {
+  .pocket:is([data-quiet=true],[data-dock]) .arc-art:not([data-pose=Resting]) .sun-figure {
+    transform:translateX(calc(var(--move,0) * 1586px)) scale(var(--fit,1));
+  }
+
+  .pocket:is([data-quiet=true],[data-dock]) .arc-art:is([data-pose=Playing],[data-pose=Reading]) .arc-person {
+    left:calc(50% + var(--scene-size) * var(--move,0));top:calc(87.3% - 55% * var(--fit,1))
+  }
+  .pocket:is([data-quiet=true],[data-dock]) .arc-art[data-pose=Reading] .sun-novel {top:calc(87.3% - 24.3% * var(--fit,1))}
+}
+
+@media (max-width:920px) and (min-aspect-ratio:11/10) {
+  .pocket[data-dock][data-quiet=false] .arc-art[data-pose=Playing],
+  .pocket[data-dock][data-quiet=false] .arc-art[data-pose=Reading] {--fit:.55}
+}

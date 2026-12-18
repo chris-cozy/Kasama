@@ -1,0 +1,17 @@
+* {box-sizing:border-box}
+html,body,#root{min-height:100%;width:100%}
+html{font-family:"DM Sans Variable", system-ui, sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;color:#f8f7ff}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:disabled{cursor:default}
+button,a,input,textarea{touch-action:manipulation}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+button svg,a svg{flex:none}
+button, a {-webkit-tap-highlight-color:transparent}
+svg.lucide{stroke-width:1.7}
+.soulmark{width:34px;height:34px;display:block}
+.ss-loading{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:20px}
+body:has(dialog[open]){overflow:hidden}
+.ss-experience{min-height:100dvh;isolation:isolate}
+[data-edition=arcade]{--ink:#2e203e;--muted:#715168;--accent:#7f3581;--surface:#fff0d2;--soft:#ffdeb2;--hairline:#dbad88;--on:#fff;--radius:10px;--modal-title:'Pixelify Sans',sans-serif}

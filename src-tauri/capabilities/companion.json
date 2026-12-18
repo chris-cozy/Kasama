@@ -1,0 +1,17 @@
+{
+  "identifier": "companion",
+  "windows": [
+    "companion"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-snapshot",
+    "allow-window-state",
+    "allow-update-prefs",
+    "allow-send-message",
+    "allow-open-main",
+    "allow-move-companion",
+    "core:window:allow-start-resize-dragging"
+  ]
+}

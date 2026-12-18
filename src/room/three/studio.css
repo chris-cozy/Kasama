@@ -1,0 +1,33 @@
+.ss-studio {
+  container-type:inline-size;
+  width:100%;
+  min-width:0;
+}
+.ss-studio button {display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px}
+.ss-studio button:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.ss-studio-stage {position:relative;isolation:isolate}
+.ss-studio-stage::after {content:'';position:absolute;pointer-events:none}
+.ss-studio-host, .ss-studio-loader, .ss-studio-fallback {position:absolute;inset:0;z-index:1}
+.ss-studio-host{overflow:hidden}
+.ss-studio-host[tabindex]{cursor:grab;touch-action:none;user-select:none}
+.ss-studio-host[data-dragging]{cursor:grabbing}
+.ss-studio-host:focus-visible{outline:3px solid var(--arc-gold);outline-offset:-4px}
+.ss-view-controls{gap:8px;pointer-events:none}
+.ss-view-controls button{pointer-events:auto}
+.ss-studio-host canvas {width:100%;height:100%;display:block}
+.ss-studio-loader, .ss-studio-fallback {display:grid;place-content:center;text-align:center}
+.ss-studio-fallback {padding:12px;background:linear-gradient(#340e245e,#36132dc9),url(/art/sunset.webp) center/cover}
+.ss-studio-fallback > div {border-radius:16px;background:#2c1634ef;padding:12px 18px;display:grid;gap:12px}
+.ss-studio-fallback button {padding:8px 14px;background:var(--arc-paper);color:var(--pc-frame)}
+@media (min-width:701px) and (min-aspect-ratio:11/10) {
+  .pocket[data-quiet=false] .pc-room[data-screen=true] .ss-studio-fallback {padding-inline-end:var(--room-gutter)}
+}
+@media (max-width:700px), (max-aspect-ratio:11/10) {
+  .pocket[data-quiet=false] .pc-room[data-screen=true] .ss-studio-fallback {padding-block:70px calc(56dvh + 35px)}
+}
+.ss-studio-fallback .ss-again {background:var(--arc-gold)}
+.ss-work-indicator {position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px #281b3a66)}
+.ss-work-indicator svg {display:block;width:38px;height:34px;overflow:visible}
+.ss-work-indicator path {fill:var(--arc-paper);stroke:var(--pc-frame);stroke-width:2.8}
+.ss-work-indicator circle {fill:var(--pc-frame)}
+.ss-work-indicator .ss-cloud circle {fill:var(--arc-paper);stroke:var(--pc-frame);stroke-width:2}

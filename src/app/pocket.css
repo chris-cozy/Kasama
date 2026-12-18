@@ -1,0 +1,368 @@
+.arcade.pocket {
+  --pc-frame:#321c3b;
+  --pc-key:inset 0 2px #fffad8, inset 0 -3px #dea475,0 2px var(--pc-frame);
+  --pc-gap:clamp(10px,1vw,18px);
+  --pc-width:clamp(410px,36vw,615px);
+  --pc-font:'DM Sans Variable',sans-serif;
+  padding-bottom:max(4dvh,24px,env(safe-area-inset-bottom));
+  gap:clamp(22px,3.6dvh,48px);
+  min-height:0;
+}
+.pocket .arc-hud {flex:none;pointer-events:none;transition:opacity .2s,visibility .2s}
+.pocket[data-quiet=true] .arc-hud {visibility:hidden;opacity:0}
+.pocket .arc-hud button {pointer-events:auto}
+.pocket .arc-hud .pc-profile {
+  background:var(--arc-gold);
+  --arc-edging:inset 0 3px #fff5ad,inset 0 -4px #ed9a59;
+}
+.pocket .arc-note {top:max(90px,23dvh);left:clamp(16px,12vw,calc(36vw - 290px));right:auto;width:min(290px,33vw);max-height:63dvh;overflow:auto}
+.pocket .arc-pan {z-index:2}
+.pocket .arc-note .pc-close-note {float:right;width:28px;height:28px;margin:-4px -6px 0 5px}
+.pocket .arc-note p {font-size:15px}
+.pocket .arc-field:focus-within {outline:none}
+.pocket .pc-window {
+  isolation:isolate;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  width:var(--pc-width);
+  height:100%;
+  min-height:0;
+  background:#381e40b8;
+  border:4px solid var(--pc-frame);
+  border-radius:17px;
+  box-shadow:0 6px var(--pc-frame),0 13px #30152e61,0 18px 48px #2810254d;
+  transition:opacity .16s,transform .23s cubic-bezier(.17,.69,.26,1);
+}
+.pc-pair {
+  width:100%;
+  height:min(100%,83dvh,1000px);
+  min-height:0;
+  margin-top:auto;
+  display:flex;
+  justify-content:space-between;
+  pointer-events:none;
+  z-index:2;
+}
+.pc-pair>* {pointer-events:auto}
+#pocket-chat {margin-left:auto}
+.pc-pair:has([data-wide=true]) {height:100%}
+.pocket .pc-window[data-wide=true] {width:min(68vw,920px)}
+.pocket .pc-window[inert] {opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+.pocket .pc-window[inert] .pc-chats {backdrop-filter:none}
+@media(min-width:701px) and (max-width:800px) and (min-aspect-ratio:11/10) {
+  .pocket .arc-mind {left:41%;top:20%}
+  .pocket .arc-hud .arc-key:not(.arc-more) {min-height:38px;width:41px}
+  .pocket .arc-logo {font-size:21px}
+}
+.pocket .pc-restore {
+  position:absolute;
+  right:3vw;
+  bottom:max(24px,4dvh,env(safe-area-inset-bottom));
+  z-index:3;
+  animation:arc-enter .22s ease-out;
+}
+.pocket[data-quiet=true]::before {opacity:0}
+.pc-sr {position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%)}
+.pc-top,.pc-person,.pc-contact>div,.pc-tools {display:flex;align-items:center}
+.pc-top {
+  padding:15px 16px;
+  gap:10px;
+  justify-content:space-between;
+  background:var(--arc-paper);
+  box-shadow:inset 0 4px #fffbe4,inset 0 -4px #f3b486,inset 0 0 0 3px #ffcf95;
+  border-radius:13px 13px 0 0;
+  border-bottom:3px solid var(--pc-frame);
+}
+.pocket .pc-top button:focus-visible,.pocket .arc-composer button:focus-visible {outline-color:#8b3760;outline-offset:2px}
+.pocket .pc-person {text-align:left;min-width:0;gap:12px}
+.pocket .pc-person .arc-avatar {flex:none;width:57px;display:block;box-shadow:0 2px var(--pc-frame)}
+.pocket .pc-person .arc-avatar span {display:none}
+.pc-contact {min-width:0;display:grid;gap:5px}
+.pc-contact strong {font:600 24px/1 var(--arc-type);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-contact>div {min-width:0;gap:6px}
+.pc-contact .pc-status {font:650 13px/1.2 var(--pc-font);letter-spacing:.015em;color:#6d4053;white-space:nowrap}
+.pc-status i {width:10px;height:10px;flex:none;border:2px solid #325050;background:#76e5ac;border-radius:3px}
+.pc-status i[data-paused=true] {border-color:#954438;background:#ffb862}
+.pc-tools {gap:7px}
+.pocket .pc-tools button {
+  border:2px solid var(--pc-frame);width:39px;height:39px;
+  border-radius:8px;box-shadow:var(--pc-key);
+  background:#ffdfa9;
+  padding-bottom:3px;
+}
+.pocket .pc-tools button:last-child {background:#c9bafd;box-shadow:inset 0 2px #f2dcff,inset 0 -3px #937aca,0 2px var(--pc-frame)}
+.pocket .pc-tools button:active {box-shadow:inset 0 3px #48133a30}
+.pc-chats {
+  min-height:0;
+  position:relative;
+  box-shadow:inset 0 0 0 3px #ffdbb12b;
+  background:radial-gradient(#ffd3d410 1px,transparent 1.4px) 0 0/9px 9px,linear-gradient(145deg,#47213672,#2415336b);
+  backdrop-filter:blur(9px);
+}
+.pc-log {
+  overflow-y:auto;
+  height:100%;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#f7b8909e transparent;
+  scrollbar-gutter:stable both-edges;
+  overflow-anchor:none;
+  outline-offset:-4px;
+}
+.pc-chats::before {
+  content:"";position:absolute;inset:0 0 auto;z-index:1;height:24px;pointer-events:none;
+  background:linear-gradient(#2f152f8a,transparent);
+}
+.pc-log:focus-visible {outline-color:#fbc476}
+.pc-log:not([data-start=true]) {mask-image:linear-gradient(transparent,#000 25px)}
+.pc-stream {
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:var(--pc-gap);
+  padding:18px clamp(8px,.95vw,22px) 22px;
+}
+.pc-line {display:flex;align-items:center;max-width:92%;gap:4px;position:relative}
+.pc-out {flex-direction:row-reverse;align-self:flex-end}
+.pc-bubble {
+  --pc-cast:#e1ac83;
+  --pc-glint:#fffdf2;
+  color:#34203e;
+  font:550 clamp(15px,1.13vw,18px)/1.4 var(--pc-font);
+  letter-spacing:-.006em;
+  background:#fff2d6;
+  box-shadow:0 3px var(--pc-frame),inset 0 2px var(--pc-glint),inset 0 -3px var(--pc-cast);
+  padding:10px 14px 12px;
+  border:2px solid var(--pc-frame);
+  border-radius:13px 13px 13px 3px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+.pc-out .pc-bubble {
+  --pc-cast:#a686d8;
+  --pc-glint:#f3e7ff;
+  background:#e1d2ff;
+  border-radius:13px 13px 3px 13px;
+}
+.pc-bubble time {
+  float:right;
+  margin:5px 0 0 12px;
+  color:#71485a;
+  font:650 11px/1.45 var(--pc-font);
+  letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.pc-out time {color:#634577}
+.pc-line:last-child {animation:arc-enter .23s ease-out}
+
+.pc-typing {display:flex;gap:5px;align-items:center;min-height:41px}
+.pc-typing i {width:6px;height:6px;background:#824666;animation:arc-float .65s infinite}
+.pc-typing i:nth-child(2){animation-delay:.12s}
+.pc-typing i:nth-child(3){animation-delay:.24s}
+.pocket .pc-jump {
+  position:absolute;
+  left:50%;
+  translate:-50% 0;
+  bottom:14px;
+  min-height:37px;
+  padding-inline:12px;
+  font-size:16px;
+  background:var(--arc-gold);
+}
+.pocket .arc-composer {
+  padding:15px 15px 18px;
+  background:var(--arc-paper);
+  border-top:3px solid var(--pc-frame);
+  box-shadow:inset 0 4px #fffde9,inset 0 -5px #e6a77f,inset 0 0 0 3px #ffcf95;
+  border-radius:0 0 13px 13px;
+  gap:11px;
+  grid-column:1/-1;
+}
+.pocket .arc-input {min-height:50px}
+.pocket .arc-input textarea {width:100%}
+.pocket .arc-input textarea {font-size:16px}
+.pocket .arc-submit {min-height:47px;min-width:unset;padding-inline:13px;gap:6px}
+
+[data-study=pocket] .ss-face {border:3px solid var(--ink);box-shadow:0 3px var(--ink);width:95px;height:95px}
+[data-study=pocket] .ss-person h3 {font-size:29px}
+[data-study=pocket] .ss-person small {display:inline-block;padding:1px 8px;border-radius:6px;border:2px solid var(--ink);background:#d8c4fe;font:600 15px var(--modal-title);color:var(--ink)}
+.pc-thought {margin:20px 0 16px;padding:14px;background:#ffe2b8;box-shadow:inset 0 -3px #f4c38b;border-radius:10px}
+.pc-thought strong {font:600 18px var(--modal-title)}
+.pc-thought p {margin:5px 0 0}
+[data-study=pocket] .ss-traits>div>div {height:11px;border-radius:3px;border:2px solid #492647}
+[data-study=pocket] .ss-traits i {border-radius:0;background:repeating-linear-gradient(90deg, transparent 0 10px,#49264755 10px 12px),#bc82e4}
+[data-study=pocket] .ss-traits>div:nth-child(even) i {background-color:#ff927d}
+
+@media (max-width:1200px){
+  .pocket .pc-tools {gap:6px}
+  .pocket .pc-tools button {width:36px;height:37px}
+  .pocket .pc-top {padding:12px}
+  .pocket .pc-person .arc-avatar {width:50px}
+  .pocket .arc-submit {padding-inline:10px}
+  .pocket .pc-status span {display:none}
+  .pocket .arc-hud .arc-key {padding-inline:10px}
+  .pocket .arc-hud .arc-gear {padding-inline:0}
+}
+@media (min-width:701px) and (min-aspect-ratio:11/10) {
+  .pocket:not([data-quiet=true]) .arc-right {top:68%}
+  .pocket:not([data-quiet=true]) .arc-right {right:calc(var(--pc-width) + 3vw + 7px)}
+  .pocket:has([data-wide=true]):not([data-quiet=true]) .arc-pan {display:none}
+}
+@media (max-width:1040px) and (min-width:701px) and (min-aspect-ratio:11/10) {
+  .arcade.pocket {--pc-width:clamp(341px,38vw,410px);padding-inline:2vw}
+  .pocket .arc-mind {top:20%;left:47%}
+  .pocket .arc-hud {gap:4px}
+  .pocket .arc-hud .arc-key:not(.arc-more) {width:46px;padding-inline:0}
+  .pocket .arc-hud .arc-key span {display:none}
+  .pocket .pc-top {padding:10px}
+  .pocket .pc-tools {gap:5px}
+  .pocket .pc-tools button {width:33px;height:35px}
+  .pocket .pc-contact strong {font-size:21px}
+  .pocket .pc-person .arc-avatar {width:43px}
+  .pocket .arc-submit span {display:none}
+  .pocket .pc-line {max-width:99%}
+}
+@media (max-width:700px), (max-aspect-ratio:11/10) {
+  .arcade.pocket {padding:14px 12px max(17px,env(safe-area-inset-bottom));gap:0}
+  .pocket .arc-hud nav {gap:7px}
+  .pocket .arc-hud .arc-key:not(.arc-more) {width:42px;min-height:40px;padding-inline:0}
+  .pocket .arc-hud .arc-key:not(.arc-more,.arc-gear) {flex:1 0 42px}
+  .pocket .arc-hud .arc-key.arc-gear {padding-inline:0}
+  .pocket .arc-hud .arc-key span {display:none}
+  .pocket .arc-hud .arc-more {min-height:40px}
+  .pocket .pc-pair {height:56dvh;align-self:center;width:min(100%,720px)}
+  .pocket .pc-window {width:100%;border-width:3px}
+  .pocket .pc-pair:has([data-wide=true]) {height:calc(100dvh - 92px);width:min(100%,800px)}
+  .pocket .pc-window[data-wide=true] {width:100%}
+  .pocket .arc-pan {top:28%;width:29px;height:39px}
+  .pocket .arc-mind {top:32%}
+  .pocket .arc-art {top:34%;width:max(100%,150dvh)}
+  .pocket .arc-note {left:50%;top:37dvh;right:auto;transform:none;translate:-50% 0;width:min(310px,85vw);padding:14px 16px;max-height:52dvh}
+  .pocket .arc-note p {margin:4px 0;font-size:14px}
+  .pocket .arc-note strong,.pocket .arc-note button {font-size:15px}
+  .pocket[data-quiet=true] .arc-pan {top:44%}
+  .pocket[data-quiet=true] .arc-art {top:45%}
+  .pocket .pc-person .arc-avatar {width:44px}
+  .pocket .pc-top {padding:9px 10px;gap:4px}
+  .pocket .pc-person {gap:8px}
+  .pocket .pc-contact {gap:3px}
+  .pocket .pc-contact strong {font-size:21px}
+  .pocket .pc-contact .pc-status {font-size:12px;gap:5px}
+  .pocket .pc-contact .pc-status i {width:9px;height:9px}
+  .pocket .pc-stream {gap:10px;padding:11px 5px 16px}
+  .pocket .pc-bubble {padding:7px 10px 10px;font-size:15px}
+  .pocket .pc-line {max-width:98%}
+
+  .pocket .arc-composer {padding:11px 10px 13px;gap:8px}
+  .pocket .arc-input {min-height:45px}
+  .pocket .arc-submit {min-height:42px;min-width:46px}
+  .pocket .pc-restore {right:15px;bottom:max(18px,env(safe-area-inset-bottom))}
+}
+@media (max-height:630px) {
+  .arcade.pocket {padding-block:10px 16px;gap:14px}
+  .pocket .pc-top {padding-block:7px}
+  .pocket .arc-composer {padding-block:8px 10px}
+  .pocket .arc-input {min-height:40px}
+  .pocket .arc-input textarea {margin-block:6px}
+  .pocket .arc-submit {min-height:37px}
+  .pocket .pc-person .arc-avatar {width:38px}
+  .pocket .arc-hud .arc-key {min-height:37px}
+  .pocket .arc-hud nav {gap:6px}
+  .pocket .pc-bubble {padding:6px 10px 8px}
+  .pocket .pc-stream {gap:9px;padding-block:10px 15px}
+}
+
+/* Both room views share the messenger, with the controls over the 3D scene. */
+.pocket .pc-preparing {position:absolute;inset:0;display:grid;place-items:center;color:var(--arc-paper)}
+.pocket .pc-room {
+  --room-gutter:calc(var(--pc-width) + 4vw);
+  position:absolute;
+  inset:0;
+  padding:clamp(80px,11dvh,119px) var(--room-gutter) max(4dvh,21px) 3vw;
+  display:grid;
+  grid-template-rows:minmax(0,1fr);
+  isolation:isolate;
+  color:var(--arc-paper);
+  background:
+    radial-gradient(#ffe0c438 1px,transparent 1.4px) 0 0/21px 21px,
+    radial-gradient(ellipse at 30% 53%,#cf797a 0%,#784365 43%,#3f284f 78%,#2a183a);
+}
+.pocket:has(.pc-room)::before {z-index:-1}
+.pocket[data-quiet=true] .pc-room {padding:2dvh 2vw;background-position:center}
+.pc-room .ss-studio-stage {height:100%;min-height:0;border:0;background:transparent;overflow:visible}
+.pc-room .ss-studio-stage::before {display:none}
+.pc-room .ss-studio-stage::after {inset:31% 6% -4%;background:radial-gradient(ellipse at 50% 55%,#160724a6,transparent 70%)}
+.pocket .pc-room .ss-studio-stage .ss-studio-zoom {
+  background:var(--arc-paper);
+  color:var(--arc-rim);
+  font:600 16px/1 var(--arc-type);
+  border:3px solid var(--arc-rim);
+  box-shadow:var(--arc-shadow),var(--arc-edging);
+  padding:0 clamp(7px,1.2vw,19px) 3px;
+  gap:5px;
+  min-height:44px;
+  flex-direction:row;
+}
+.pocket .pc-room .ss-studio-stage .ss-studio-zoom {top:8px;right:auto;left:0;padding-inline:10px;font-size:14px;min-height:40px}
+.pc-room .ss-studio-stage .ss-studio-zoom:hover {background:#ffcf91}
+.pocket:has(.pc-window[data-wide=true]):not([data-quiet=true]) .pc-room {padding-right:min(72vw,calc(920px + 4vw))}
+@media(max-width:920px),(max-height:560px) {
+  .pocket .pc-room .ss-studio-stage .ss-studio-zoom {min-height:36px;top:0}
+}
+@media(max-width:700px), (max-aspect-ratio:11/10) {
+  .pocket:not([data-quiet=true]) .pc-room {padding:70px 8px calc(56dvh + 35px);gap:3px}
+  .pocket:has(.pc-window[data-wide=true]):not([data-quiet=true]) .pc-room {padding:0;visibility:hidden}
+  .pocket .pc-room .ss-studio-stage .ss-studio-zoom {top:4px;left:4px;font-size:0;padding:0 7px 3px;gap:0;min-height:34px;height:34px}
+}
+@media(max-height:560px) and (min-width:701px){
+  .pocket:not([data-quiet=true]) .pc-room {padding-top:56px}
+}
+
+
+.pocket .arc-hud .arc-more[aria-pressed=true] {
+  background:#bdecca;
+  box-shadow:var(--arc-shadow), inset 0 3px #e0ffe4, inset 0 -4px #6db6a7;
+}
+@media(max-width:1210px){
+  .pocket .arc-hud .arc-more span {display:none}
+  .pocket .arc-hud .arc-more {padding-inline:12px}
+}
+.pocket .pc-status,.pc-status span {overflow:hidden;text-overflow:ellipsis}
+.pocket .pc-tools {flex:none}
+.pocket .pc-contact {flex:1}
+.pocket .pc-status {display:block;line-height:1.24}
+.pocket .pc-status i {display:inline-block;margin-right:6px}
+.pc-empty {
+  align-self:center;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  gap:9px;
+  text-align:center;
+  color:#fff5d3;
+  font:500 15px/1.5 var(--pc-font);
+  overflow-wrap:anywhere;
+}
+.pc-empty svg {color:var(--pc-frame)}
+.pc-empty strong {font:600 25px/1.2 var(--arc-type)}
+.pc-typing small {margin-left:5px;color:#71485a}
+.pocket .arc-composer {flex-wrap:wrap;row-gap:8px}
+.pc-warning {
+  display:flex;
+  align-items:center;
+  width:100%;
+  gap:10px;
+  background:#ffd5bc;
+  padding:6px 10px;
+  border-radius:6px;
+  font:600 14px/1.35 var(--pc-font);
+}
+.pc-warning span {flex:1;max-height:4em;overflow:auto;overflow-wrap:anywhere}
+.pocket .pc-warning button {padding:5px;font:600 16px/1 var(--arc-type)}
+.pocket .arc-note {overflow-wrap:anywhere}

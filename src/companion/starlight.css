@@ -1,0 +1,3 @@
+.sl-art {overflow:hidden}
+/* Soften fine ink contours at desktop size. Leave the tiny chat icon sharp. */
+.sl-doll .sl-art {filter:blur(.51px)}

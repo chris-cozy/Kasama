@@ -1,0 +1,226 @@
+.pocket .arc-hud [data-tool][aria-expanded=true] {
+  background:#ffcc60;
+  box-shadow:0 3px var(--arc-rim),inset 0 3px #ffe89c,inset 0 -4px #eb9259;
+}
+.pocket .arc-hud [data-tool]:not(.arc-gear) {position:relative}
+.pocket .arc-hud [data-tool][aria-expanded=true]::after {
+  content:"";position:absolute;bottom:-14px;border-inline:7px solid transparent;border-top:7px solid var(--arc-gold);
+  filter:drop-shadow(0 3px var(--arc-rim));
+}
+.pocket .arc-hud .pc-profile[aria-expanded=false] {background:var(--arc-paper);--arc-edging:inset 0 3px #fffcdf,inset 0 -4px #d9a077}
+.pocket .pc-side {
+  grid-template-rows:auto minmax(0,1fr);
+  animation:arc-enter .18s ease-out;
+  min-width:0;
+}
+.pc-side .pc-top {justify-content:flex-start;gap:14px}
+.pc-badge {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:57px;
+  aspect-ratio:1;
+  background:#ffca92;
+  border:3px solid var(--pc-frame);
+  border-radius:9px;
+  box-shadow:0 2px var(--pc-frame),inset 0 3px #ffedc3,inset 0 -4px #f69d73;
+}
+.pc-side h2 {font:600 clamp(20px,1.8vw,29px)/1 var(--arc-type);letter-spacing:-.03em;margin:0}
+.pc-side .pc-tools {margin-left:auto}
+.pocket .pc-side .pc-enlarge {display:none}
+.pocket .pc-side .pc-top {min-width:0}
+.pc-pages .ss-section button:focus-visible {outline-offset:1px}
+.pc-pages {
+  min-height:0;
+  border-radius:0 0 13px 13px;
+  border:3px solid #ffcf95;
+  border-top:0;
+  border-bottom:5px solid #df9b77;
+  background:var(--arc-paper);
+  overflow:hidden;
+  box-shadow:inset 0 4px #c58b5f36;
+}
+.pc-pages [data-page] {
+  max-height:100%;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#d99c7d transparent;
+  font:500 15px/1.45 var(--pc-font);
+  padding:clamp(14px,1.5vw,24px);
+  outline-offset:-4px;
+  animation:arc-enter .16s ease;
+}
+.pc-pages [data-page]:focus-visible,.pc-pages button:focus-visible {outline-color:#8c3969}
+.pc-pages .ss-person h3 {font-size:28px}
+.pc-identity {margin-top:18px}
+.pc-identity h4 {margin:0;font:600 18px var(--arc-type)}
+.pc-identity p {margin:5px 0 0;white-space:pre-wrap}
+.pc-pages .pc-identity + .pc-thought {margin-top:14px}
+.pc-pages .ss-traits {margin-bottom:4px}
+.pc-room-option {display:grid;gap:5px;margin:12px 0;font-weight:600}
+.pc-room-option select {width:100%;min-width:0;cursor:pointer}
+.pc-room-option select:focus-visible {outline-color:#8c3969}
+.pc-pages .ss-section :is(button,select) {font:600 16px/1.2 var(--arc-type);letter-spacing:-.015em}
+
+.pc-pages .ss-section :is(button,select):hover:not(.ss-primary) {background:#ffe0b7;filter:none}
+.pc-pages .ss-section .ss-pull {background:#ffe2b8;font:500 16px/1.45 var(--pc-font);padding:13px 15px;border:0;border-radius:9px}
+.pc-room-option select,.pc-pages .ss-section .ss-primary,.pc-pages .ss-section .ss-alt,.pc-pages .ss-section .ss-filters button {
+  border:2px solid var(--arc-rim);
+  border-radius:8px;
+  color:var(--arc-rim);
+  padding:7px 11px 9px;
+  box-shadow:var(--pc-key);
+  background:#ffe2b0;
+}
+.pc-pages .ss-section .ss-filters button[aria-pressed=true] {background:var(--arc-gold);box-shadow:inset 0 -3px #ed9856;transform:translateY(1px)}
+.pc-pages .ss-section .ss-primary {background:#cdbbff;box-shadow:inset 0 2px #efe0ff,inset 0 -3px #9a7dd2,0 2px var(--arc-rim)}
+.pc-pages .ss-form :is(input,textarea),.pc-pages .ss-query {background:#fffaeb;border:2px solid #915c58;box-shadow:inset 0 3px #efcda6;border-radius:8px}
+.pc-pages .ss-traits>div {grid-template-columns:100px 1fr 25px;margin-top:15px}
+.pc-pages .ss-section .ss-book {justify-content:flex-start;gap:15px}
+.pc-pages .ss-section .ss-book small,.pc-pages .ss-section .ss-book span span {font:550 13px/1.35 var(--pc-font)}
+.pc-pages .ss-section .ss-book strong {font-size:22px}
+.pc-pages .ss-cover {border:2px solid var(--pc-frame);box-shadow:inset 5px 0 #240a2c66,inset 7px 0 #ffffff33,inset 0 -4px #fff0c8,0 2px #37203f40}
+.pc-pages .ss-section .ss-result button {flex:none}
+.pc-pages .ss-section article {min-width:0;overflow-wrap:anywhere}
+.pc-pages .ss-section .ss-result>div {min-width:0}
+.pc-pages .ss-section .ss-filters {gap:7px}
+.pc-pages .ss-section .ss-pagebar {gap:10px;margin-bottom:18px}
+.pc-pages .ss-person {gap:14px}
+.pocket[data-dock]:not([data-quiet=true]) .arc-pan {display:none}
+.pocket[data-dock]:not([data-quiet=true]) .arc-note {left:50%;width:min(280px,85vw);translate:-50% 0}
+@media (max-width:1200px) {
+  .pc-badge {width:50px}
+  .pc-pages .ss-section .ss-filters button,.pc-pages .ss-section .ss-alt {font-size:15px;padding-inline:8px}
+  .pc-pages [data-page] {padding:14px}
+  .pc-side h2 {font-size:22px}
+}
+@media (min-width:701px) and (min-aspect-ratio:11/10) {
+  .pocket[data-dock]:not([data-quiet=true]) .pc-room {padding-left:var(--room-gutter);grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:701px) and (max-width:1040px) and (min-aspect-ratio:11/10) {
+  .pc-badge {width:43px}
+  .pocket .pc-side .pc-top {gap:8px}
+  .pocket[data-dock] .pc-pair {gap:8px}
+  .arcade.pocket[data-dock] {--pc-width:clamp(252px,34vw,361px)}
+  .pocket[data-dock] .pc-room {--room-gutter:calc(var(--pc-width) + 3vw)}
+  .pocket[data-dock] .pc-contact .pc-status {font-size:12px}
+  .pocket[data-dock] .pc-tools {gap:4px}
+  .pocket[data-dock] .pc-top {padding-inline:8px;gap:5px}
+  .pocket[data-dock] .pc-side h2 {font-size:19px}
+  .pocket[data-dock] .pc-bubble {font-size:14px;padding:8px 10px 10px}
+  .pocket[data-dock] .pc-window {max-width:calc(50% - 4px)}
+  .pocket[data-dock] .pc-contact strong {font-size:18px}
+  .pocket[data-dock] .pc-person {gap:6px}
+  .pocket[data-dock] .pc-tools button {width:30px}
+  .pocket[data-dock] .arc-composer {padding:12px 9px 14px;gap:7px}
+  .pocket[data-dock] .arc-input {min-height:44px;padding-right:2px}
+  .pocket[data-dock] .arc-submit {min-height:41px;min-width:40px;padding-inline:7px}
+  .pocket[data-dock] .arc-input textarea {margin-block:7px}
+
+  .pocket[data-dock] .pc-contact strong {min-width:0}
+  .pocket[data-dock] .pc-top {min-width:0}
+  .pocket[data-dock] .pc-line {gap:1px}
+
+  .pocket[data-dock] .pc-person .arc-avatar,.pocket[data-dock] .pc-badge {width:38px}
+  .pocket[data-dock] .arc-mind {top:23%;left:48%}
+  .pc-pages .ss-pagebar {justify-content:flex-start}
+  .pc-pages .ss-section .ss-filters button,.pc-pages .ss-section .ss-alt {font-size:14px;padding-inline:6px}
+}
+@media (max-width:700px), (max-aspect-ratio:11/10) {
+  .pocket .pc-pair:has(.pc-side) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:min(100%,740px);
+    height:calc(100dvh - 94px);
+    grid-template-rows:1fr 1fr;
+    gap:14px;
+  }
+  .pocket .pc-side .pc-enlarge {display:flex}
+  .pocket .pc-pair:has(.pc-side) .pc-window {width:100%;min-width:0}
+  .pocket .pc-pair:has(.pc-side) .pc-side .pc-top {min-height:62px}
+  .pocket .pc-pair:has(.pc-side) .pc-tools {flex:none}
+  .pocket .pc-pair:has(.pc-side) .pc-contact {max-width:100%}
+  .pocket .pc-pair:has(.pc-side) .pc-contact strong {font-size:19px}
+  .pocket .pc-pair:has(.pc-side) .pc-contact .pc-status {font-size:11px}
+  .pocket .pc-side h2 {font-size:20px}
+  .pocket .pc-side .pc-top {gap:9px}
+  .pc-badge {width:44px}
+  .pc-badge svg {width:23px}
+  .pocket[data-full-panel=true] .pc-pair:has(.pc-side) {grid-template-rows:1fr}
+  .pocket[data-full-panel=true]:not([data-quiet=true]) #pocket-chat {display:none}
+  .pc-pages [data-page] {padding:12px}
+  .pc-pages .ss-section .ss-face {width:72px;height:72px}
+  .pc-pages .ss-person h3 {font-size:22px}
+  .pc-pages .ss-section {font-size:14px}
+
+  .pc-pages .pc-thought {margin:14px 0;padding:11px 13px}
+  .pocket[data-dock]:not([data-quiet=true]) .pc-room .ss-view-controls {visibility:hidden}
+}
+@media(max-height:630px) {
+  .pc-badge {width:38px}
+  .pc-badge svg {width:20px}
+}
+.pc-room .ss-view-controls {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-start;
+  padding:6px 2px;
+}
+.pocket .pc-room .ss-studio-stage .ss-studio-zoom {position:static}
+.pocket .pc-room[data-screen=true] .ss-studio-stage {position:static;isolation:auto}
+.pocket .pc-room[data-screen=true] .ss-studio-host {z-index:0}
+.pocket .pc-room[data-screen=true] .ss-studio-stage::after {display:none}
+@container (max-width:285px) {
+  .pocket .pc-room .ss-studio-stage .ss-studio-zoom {font-size:0;gap:0;padding-inline:8px}
+  .pocket .pc-room .ss-view-controls {padding-inline:0}
+}
+@container (max-width:164px) {
+  .pocket .pc-room .ss-view-controls {justify-content:center}
+  .pocket .pc-room .ss-view-controls button {min-height:33px;padding-inline:6px}
+}
+@media (min-width:1041px) and (max-width:1260px) and (min-aspect-ratio:11/10){
+  .arcade.pocket[data-dock] {--pc-width:34vw}
+  .pocket[data-dock] .pc-room {--room-gutter:calc(var(--pc-width) + 3.6vw)}
+  .pocket[data-dock] .pc-tools button {width:34px}
+}
+@media(max-width:780px) and (min-width:701px) and (min-aspect-ratio:11/10){
+  .pocket[data-dock] .arc-mind {left:47%}
+}
+
+.ss-person>div {min-width:0}
+.ss-person p {margin:5px 0}
+.ss-face {flex:none}
+.ss-section {overflow-wrap:anywhere}
+.ss-section .pc-description,.ss-section .pc-writing {white-space:pre-wrap;margin-top:12px}
+.ss-section .pc-writing {line-height:1.62}
+.ss-section .ss-filters {margin-bottom:14px}
+.ss-section .ss-pagebar .ss-filters {margin-bottom:0}
+.ss-section .ss-link {margin-top:16px;border-top:1px solid var(--hairline);border-radius:0}
+.ss-section .ss-row {margin-top:10px}
+.ss-section .pc-register {margin-top:12px}
+.ss-section .ss-back {margin-bottom:12px}
+.ss-section .ss-traits>div {grid-template-columns:minmax(95px,37%) 1fr 34px}
+.ss-traits span {text-transform:capitalize}
+.pc-thought article {padding:6px 0;border:none}
+.pc-identity {margin-bottom:16px}
+.pc-activity {margin-top:0}
+.pc-activity button {margin-top:8px}
+.pc-pages .ss-section h3 {margin-bottom:6px}
+.pc-pages .ss-section [role=alert] {color:#98392f}
+.pc-pages .ss-section input {min-width:0}
+.pc-pages .ss-form {grid-template-columns:minmax(0,1fr)}
+.ss-form input,.ss-form textarea {font-family:var(--pc-font)}
+.ss-book {margin-top:8px}
+
+@media (max-width:830px) and (min-aspect-ratio:11/10) {
+  .pocket[data-dock] .pc-contact strong {font-size:16px}
+  .pocket[data-dock] .pc-status {font-size:11px}
+  .pocket[data-dock] .pc-tools button {width:28px;height:31px}
+  .pocket[data-dock] .pc-tools button svg {width:16px}
+  .pocket[data-dock] .pc-person .arc-avatar,.pocket .pc-badge {width:34px}
+  .pc-pages [data-page] {padding:10px}
+  .pc-pages .ss-section .ss-face {width:64px;height:64px}
+  .pc-pages .ss-section h3 {font-size:21px}
+}

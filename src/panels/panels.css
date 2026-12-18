@@ -1,0 +1,54 @@
+.ss-section h3,.ss-book strong{font:600 24px/1.2 var(--modal-title);letter-spacing:-.03em;margin:0}
+.ss-section button:hover:not(.ss-primary),.ss-section button[aria-pressed=true]{background-color:var(--soft)}
+.ss-section .ss-row,.ss-section .ss-pagebar,.ss-filters,.ss-section button,.ss-person,.ss-section .ss-query,.ss-reduce{display:flex;align-items:center;gap:10px}
+.ss-section>p{margin:0 0 20px}
+.ss-section .ss-row,.ss-section .ss-pagebar{flex-wrap:wrap;margin-bottom:12px}
+.ss-section .ss-pagebar{justify-content:space-between;gap:12px}
+.ss-section .ss-pagebar>span{font-weight:650;color:var(--accent)}
+.ss-person{gap:20px}
+.ss-face{width:109px;height:109px;border-radius:var(--radius);object-fit:cover}
+.ss-section .ss-pull{font:500 16px/1.4 var(--pc-font);letter-spacing:-.01em;padding:20px 0 16px;margin:12px 0;border-block:1px solid var(--hairline)}
+.ss-section small{color:var(--muted);font-size:13px}
+.ss-section button{min-height:38px;font:550 14px 'DM Sans Variable',sans-serif;border-radius:var(--radius);transition:background .18s}
+.ss-section button svg{flex:none}
+.ss-filters{gap:5px;flex-wrap:wrap}
+.ss-filters button,.ss-alt,.ss-primary{padding:8px 14px;justify-content:center}
+.ss-filters [aria-pressed=true]{color:var(--accent)}
+.ss-alt{border:1px solid var(--hairline)}
+.ss-primary{background:var(--accent);color:var(--on)}
+.ss-primary:hover{filter:brightness(1.12)}
+.ss-primary:disabled{opacity:.55}
+.ss-traits{margin:16px 0 25px}
+.ss-traits>div{display:grid;align-items:center;grid-template-columns:115px 1fr 28px;text-align:right;gap:10px;margin-top:12px;font-size:14px}
+.ss-traits span{text-align:left;color:var(--muted)}
+.ss-traits>div>div{height:6px;background:var(--soft);border-radius:10px}
+.ss-traits i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.ss-section article{padding:17px 0;border-top:1px solid var(--hairline);overflow-wrap:anywhere}
+.ss-section article p{margin:6px 0 0;white-space:pre-wrap}
+.ss-section article h3{margin:8px 0;font-size:20px}
+.ss-section .ss-back{color:var(--accent);margin-bottom:14px;padding-inline:6px}
+.ss-form{display:grid;gap:12px;margin-block:15px}
+.ss-form label{font-size:14px;display:grid;gap:5px;font-weight:550}
+.ss-form input,.ss-form textarea,.ss-query{background:transparent;color:var(--ink);border:1px solid var(--hairline);border-radius:var(--radius);padding:11px 13px;width:100%;min-width:0;resize:vertical;font-weight:400;font-size:16px}
+.ss-form input::placeholder,.ss-form textarea::placeholder,.ss-query input::placeholder{color:var(--muted)}
+.ss-section input:focus,.ss-section textarea:focus,.ss-query:focus-within{outline:2px solid var(--accent);outline-offset:0}
+.ss-query{margin:14px 0}
+.ss-query input,.ss-query input:focus{background:transparent;border:0;outline:none;flex:1;min-width:0;font-size:16px}
+.ss-reduce{margin:12px 0;font-size:15px;cursor:pointer;min-height:40px}
+.ss-reduce input{margin:0;accent-color:var(--accent);width:18px;height:18px}
+.ss-section .ss-book{width:100%;border-radius:0;padding-block:16px;border-top:1px solid var(--hairline);text-align:left;gap:16px}
+.ss-book span:nth-child(2){display:grid;gap:5px;flex:1;overflow-wrap:anywhere;min-width:0}
+.ss-book strong{font-size:20px}
+.ss-book span span{color:var(--accent);font-size:13px}
+.ss-cover{display:grid;flex:none;place-items:center;width:62px;height:84px;background:#514875;color:#e9d6fa;border-radius:2px 6px 6px 2px;box-shadow:inset 4px 0 #0002,inset 6px 0 #ffffff30,inset 0 -4px #0002}
+.ss-book:nth-of-type(3n+2) .ss-cover{background:#963824;color:#ffc4a1}
+.ss-book:nth-of-type(3n) .ss-cover{background:#1f6d62;color:#dbfece}
+@media(max-width:560px){
+ .ss-section .ss-pull{font-size:21px}
+ .ss-section .ss-alt,.ss-section .ss-filters button{padding-inline:9px}
+ .ss-traits>div{grid-template-columns:100px 1fr 26px}
+ .ss-face{width:80px;height:84px}
+ .ss-section .ss-pagebar{gap:6px}
+}
+.ss-notices summary{cursor:pointer;margin-block:18px 8px}
+.ss-notices pre{margin:0;white-space:pre-wrap;overflow:auto;max-height:42vh;overflow-wrap:anywhere;font:13px/1.5 monospace}
