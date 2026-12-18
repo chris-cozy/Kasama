@@ -6,13 +6,14 @@ Run the commands in the [README](../README.md). Node tests cover activity mappin
 
 ## Jasmine and the Starlight companion
 
-The updated 3D Jasmine uses the companion’s eyes and the replacement rig. The shared character file is 4,116,328 bytes with 22,595 triangles and eleven clips. Its SHA-256 is `8f1f0071f6a829761359156768306f0541532908eba35b7544da8655814f91f3`.
+Jasmine uses six facial shapes and the companion’s 30 expression presets. The client controls her brows, gaze, eyelids, cheeks, mouth and head movement. The mouth follows the expression only. The rig keeps the original 65 Mixamo joints and adds three hair controls and four forearm controls. The shared character has 22,595 triangles and eleven clips in 4,311,436 bytes. Its SHA-256 is `e0b8b98855b6749f38add66cd9a76104f229d78a37112959ec6e657d01b84089`.
 
-- The shared validator sampled 4,785 poses, 3,120 continuous replay frames and 2,478 interruption poses. Measured planted-foot drift peaked at 3.62 mm. The largest measured grip or support gap was 9.23 mm.
-- The production browser run covered 50 Desktop views with simulated native events, including both cameras, interrupted activities, reconnects, reduced motion and WebGL recovery. It reported no browser errors or shader failures.
-- A few hair tips cross the upper arm during rest. The inside of the raised elbow can crease during cube play. The 3D mouth stays still in this build.
+- The Blender and Three.js checks covered 4,785 motion samples, 3,120 continuous replay frames, 2,478 interruption poses and 1,620 expression samples. No tested pose showed a fold at either elbow or a hair intersection against the arms and body below the nape. Maximum measured planted-foot drift was 3.62 mm. The largest measured grip or support gap was 9.72 mm at the heel. The long locks retain visible facets at extreme zoom.
+- The standard Monitor framing leaves room for the outstretched hand during play and the book during reading. Drag, Center and Close-up remain available. The production browser check captured 58 Desktop views and 54 WebUI views using simulated events and replies. Both views passed with no browser errors, warnings or shader failures. Tests covered compact and expanded layouts, mobile viewport emulation, interruptions, reconnects, saved camera choice, reduced motion and recovery from WebGL context loss.
+- In headless Edge on a GeForce RTX 4070 SUPER, 48 samples per view and client gave a 10 ms median interval between frames. Monitor submitted 67 draw calls and 131,330 triangles per frame during play. Isometric submitted 62 draw calls and 128,386 triangles. Both counts include shadows.
+- All 23 Desktop Node tests, 13 native tests and seven shared renderer tests passed. The unsigned 0.1.5 Windows x64 executable contains the same four GLBs, manifest, heart SVG, Studio and expression modules as the production build. The app and installer both include the six icon sizes. Checks did not install the package, sign in to a live server or exercise physical mobile hardware.
 
-## Amber bedroom · December 17, 2026
+## Earlier Amber bedroom checks · December 17, 2026
 
 The 0.1.5 x64 rebuild embeds the same four GLBs and manifest verified on the active-agent-room WebUI. Both builds use the same revised eleven actions, with Jasmine’s original appearance, rig and activity timings. See `SourceArt/ReadingRoom/Amber/README.md` in the WebUI checkout for the full authoring, parity and test commands.
 

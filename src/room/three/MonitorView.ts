@@ -29,13 +29,19 @@ function focalLength(frame: Frame, zoom: number) {
   return Math.max(1, Math.min(.52 * frame.h, .59 * frame.w)) * lerp(1, 1.72, zoom)
 }
 
-export function dragMonitor(look: MonitorLook, dx: number, dy: number, frame: Frame, zoom: boolean) {
+export function dragMonitor(look: MonitorLook, dx: number, dy: number, frame: Frame, zoom: boolean,
+                            focal = focalLength(frame, Number(zoom))) {
   // Grab the image. At the optical centre one radian spans one focal length.
-  const degrees = 180 / (Math.PI * focalLength(frame, Number(zoom)))
+  const degrees = 180 / (Math.PI * focal)
   return turnMonitor(look, -dx * degrees, dy * degrees)
 }
 
-export function roomCameras(meta: Manifest) {
+export function roomCameras(meta: Manifest, clips?: Record<string, T.AnimationAction>) {
+  function weight(action: string, active: boolean) {
+    const clip = clips?.[action]
+    if (!clip) return active ? 1 : 0
+    return clip.isScheduled() ? clip.getEffectiveWeight() : 0
+  }
   const monitor = new T.PerspectiveCamera(90, 1, .014, 20)
   monitor.position.fromArray(meta.monitor.eye)
   const iso = new T.OrthographicCamera(-4, 4, 4, -4, .1, 40)
@@ -46,6 +52,7 @@ export function roomCameras(meta: Manifest) {
   const side = new T.Vector3(2, 4.6, 7)
   let lastScreen: boolean | undefined
   let close = 0, seated = 0, resting = 0
+  let play = 0, book = 0
 
   return (frame: Frame, pose: Pose, hip: T.Vector3, screen: boolean, zoom: boolean, dt: number, look = forward) => {
     const { width, height, x, y, w, h } = frame
@@ -56,10 +63,28 @@ export function roomCameras(meta: Manifest) {
     close = approach(close, Number(zoom))
     if (screen) {
       // At the CRT glass, forward is +X, right is +Z and up is +Y.
-      // The projection shifts only for UI panels. No pose moves the lens.
+      // Reframe the image inside the space beside chat. The glass and
+      // viewing direction stay fixed. Hold the crop during manual aiming.
+      if (!look.pitch && !look.yaw) {
+        // Follow the existing eased crossfade, including interrupted reaches.
+        const reach = weight('TelekinesisLoop', pose.playing)
+        // Leave space just ahead of the reach and ease out on interruption.
+        play = approach(play, reach * (2 - reach))
+        book = approach(book, weight('ReadLoop', pose.clip === 'ReadLoop')
+          + weight('ReflectLoop', pose.clip === 'ReflectLoop'))
+      }
+      // Measured at the glass, the playing hand reaches 1.49 focal lengths
+      // right of centre. The resting hand reaches 1.50 down, book hand 1.12.
+      const normal = focalLength(frame, 0)
+      const wide = Math.min(normal, .45 * w, .46 * h)
+      const amount = play * (1 - close)
+      const focal = lerp(lerp(normal, wide, play), focalLength(frame, 1), close)
+      const left = amount * Math.max(0, 1.51 * wide - .46 * w)
+      const up = amount * Math.max(0, 1.52 * wide - .46 * h)
+        + Math.min(book, 1 - play) * (1 - close) * Math.max(0, 1.14 * normal - .46 * h)
       monitor.rotation.set(degToRad(look.pitch), -Math.PI / 2 - degToRad(look.yaw), 0, 'YXZ')
-      monitor.zoom = 2 * focalLength(frame, close) / height
-      monitor.setViewOffset(width, height, (width - w) / 2 - x, (height - h) / 2 - y, width, height)
+      monitor.zoom = 2 * focal / height
+      monitor.setViewOffset(width, height, (width - w) / 2 - x + left, (height - h) / 2 - y + up, width, height)
       monitor.updateMatrixWorld()
       return monitor
     }

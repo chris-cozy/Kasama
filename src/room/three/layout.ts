@@ -28,8 +28,14 @@ type Room = {
   } | null
 }
 
+export type Appearance = {
+  name?: string
+  global_expression?: string
+  emotional_status?: { emotions?: Record<string, number | {value:number, min?:number, max?:number}> }
+}
+
 export type View = {
-  s: { room: Room | null, status: string, serverNow(): number, still: boolean }
+  s: { room: Room | null, status: string, serverNow(): number, still: boolean, agent?: Appearance | null }
   visible: boolean, screen: boolean, zoom: boolean, quiet: boolean
 }
 

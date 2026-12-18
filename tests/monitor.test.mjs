@@ -53,3 +53,47 @@ test('Monitor retains manual aim through activities, zoom and still frames, leav
   const isoRotation=iso.quaternion.clone()
   assert.ok(camera(split,seat,hip,false,false,0,forward).quaternion.equals(isoRotation))
 })
+
+test('The default crop fits the seated reach and the open book outside chat', () => {
+  const camera=roomCameras(meta)
+  const compact={width:720,height:520,x:22,y:56,w:330,h:443}
+  // Extremes from evaluating the skinned vertices over complete seated loops.
+  // X is to screen right and Y is down, both in focal lengths at the glass.
+  for (const frame of [compact,split,stacked]) {
+    for (const [clip,right,down] of [['TelekinesisLoop',1.49,1.5],['ReadLoop',.55,1.07],['ReflectLoop',.64,1.12]]) {
+      const pose={...seat,clip,playing:clip==='TelekinesisLoop'}
+      const view=camera(frame,pose,hip,true,false,0)
+      assert.deepEqual(view.position.toArray(),meta.monitor.eye)
+      assert.ok(view.getWorldDirection(new Vector3()).distanceTo(new Vector3(1,0,0))<1e-9)
+      for (const [x,y] of [[right,down],[-.21,-.28],[pose.playing?-.37:-.64,.83]]) {
+        const q=new Vector3(1,-y,x).add(view.position).project(view)
+        const px=(1+q.x)*frame.width/2-frame.x
+        const py=(1-q.y)*frame.height/2-frame.y
+        assert.ok(Math.min(px,py,frame.w-px,frame.h-py)>8,clip+' outside '+frame.w+' × '+frame.h)
+      }
+    }
+  }
+})
+
+test('Interrupting a reach preserves framing continuity and manual aim', () => {
+  let reach=0
+  const camera=roomCameras(meta,{TelekinesisLoop:{isScheduled:()=>true,getEffectiveWeight:()=>reach}})
+  const view=camera(split,seat,hip,true,false,0)
+  const start=view.projectionMatrix.clone()
+  for (let i=0;i<30;i++) {
+    const previous=view.view.offsetX
+    reach=i<19?i/28:(30-i)/18
+    camera(split,{...seat,playing:i<19},hip,true,false,1/60)
+    assert.ok(Math.abs(view.view.offsetX-previous)<14)
+  }
+  assert.ok(!view.projectionMatrix.equals(start))
+  const crop=view.projectionMatrix.clone()
+  const look=turnMonitor(forward,5,1)
+  reach=0
+  for (let i=0;i<30;i++) {
+    camera(split,seat,hip,true,false,1/60,look)
+    assert.ok(view.projectionMatrix.equals(crop))
+  }
+  camera(split,seat,hip,true,false,0,forward)
+  assert.ok(view.projectionMatrix.equals(start))
+})

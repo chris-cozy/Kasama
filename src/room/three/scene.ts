@@ -98,7 +98,7 @@ export function animateRoom(scene: T.Scene, meta: Manifest, assets: Awaited<Retu
   const buttons = cube.children.filter(n => n.name.startsWith('Button_')).map(node => ({ node, y:node.position.y }))
   const offset = new T.Vector3().fromArray(meta.play_offset)
   const focus = new T.Vector3()
-  const cameras = roomCameras(meta)
+  const cameras = roomCameras(meta, clips)
   let current = '', wasSeated = false, still = false, priorIdle = 0
 
   return (state: View, frame: ReturnType<typeof measureFrame>, dt: number, look: MonitorLook) => {
@@ -113,6 +113,7 @@ export function animateRoom(scene: T.Scene, meta: Manifest, assets: Awaited<Retu
 
     walk.restore()
     reach.restore()
+    expression.restore()
     const action = clips[pose.clip]
     // Snap an in-flight crossfade to its final pose when motion is disabled.
     if (current !== pose.clip || (s.still && !still)) {
@@ -145,7 +146,7 @@ export function animateRoom(scene: T.Scene, meta: Manifest, assets: Awaited<Retu
     if (pose.walk) walk.mix(action, clips.Idle, pose.clipProgress, priorIdle)
     mixer.update(dt)
     reach.apply(clips.SeatedIdle, clips.TelekinesisLoop)
-    expression(pose, s.status === 'online' && !s.room?.paused ? dt : 0, s.still)
+    expression.apply(pose, s.status === 'online' && !s.room?.paused ? dt : 0, s.still, s.agent)
     if (pose.walk) walk.apply(pose.walk, pose.clipProgress)
 
     const snap = s.still || !pose.seated || s.status !== 'online' || !!s.room?.paused
@@ -207,6 +208,7 @@ export function createScene(host: HTMLDivElement, indicator: HTMLDivElement, rea
   const focus = new T.Vector3()
   let frame = measureFrame(host, stage)
   let look = forward
+  let monitorFocal: number | undefined
   let state: View | undefined
   let render: ReturnType<typeof animateRoom> | undefined
   let dead = false, failed = false, painted = false
@@ -232,6 +234,7 @@ export function createScene(host: HTMLDivElement, indicator: HTMLDivElement, rea
     previous = now
     try {
       const { camera, head, work } = render(state, frame, dt, look)
+      monitorFocal = camera instanceof T.PerspectiveCamera ? camera.zoom * frame.height / 2 : undefined
       renderer.render(scene, camera)
       if (!painted) {
         painted = true
@@ -287,7 +290,7 @@ export function createScene(host: HTMLDivElement, indicator: HTMLDivElement, rea
   }
   return {
     drag(dx: number, dy: number) {
-      aim(dragMonitor(look, dx, dy, frame, !!state?.zoom))
+      aim(dragMonitor(look, dx, dy, frame, !!state?.zoom, monitorFocal))
     },
     turn(right: number, up: number) { aim(turnMonitor(look, right, up)) },
     center() { aim(forward) },
